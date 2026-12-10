@@ -24,6 +24,30 @@
           "value": "独立多项式的全实根性质蕴含其系数序列的对数凹性与单峰性。本猜想考察步长的奇偶性是否能够刻画整个广义彼得森图族的这一更强根分布性质。"
         }
       },
+      "review": {
+        "boundary_cases": "The guards include n=3, k=1 and preserve wraparound of the cyclic indices. They exclude the endpoint 2k=n, and the empty independent set contributes one.",
+        "correspondence": {
+          "conclusion": "The target requires that all complex zeros have imaginary part zero if and only if the inner step k is even.",
+          "correspondence": "Bool × Fin n represents the two vertex layers. The finite sum of monomials over independent sets yields the source polynomial, and evaluation in ℂ expresses its set of complex zeros.",
+          "definitions": "Definition 2.1 gives the residues and three edge types. Equation (1) groups independent vertex subsets by cardinality. The frozen target constructs those same monomials by finite products.",
+          "hypotheses": "For integers, the source guard k < n/2 is equivalent to 2k < n. The remaining guards are n ≥ 3 and k ≥ 1, as in Definition 2.1.",
+          "reviewer": "site-review-gR_utpjV-nVE6FoFR8-WePu27jXd8jse1vqFNCXiow8",
+          "scope": "The audit covers the entire universal biconditional of Conjecture 4.1, including the lower boundary of Definition 2.1. The earlier public refutation and its later formalization have separate credit.",
+          "source_statement": "Pandey’s arXiv v1, page 4, Conjecture 4.1 asks for the equivalence between real-rootedness and even inner step over the family of Definition 2.1."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the graph, configurations, partition, and polynomial locally. It uses finite sets, simple graphs, polynomials, complex numbers and parity.",
+        "domains": "The admissible integers embed as naturals under the source lower bounds. Vertices are in two copies of Fin n, coefficients are integers, and the zero predicate is over all complex numbers.",
+        "evidence": {
+          "audit_sha256": "557f2ebf0c4e25497c73e17ae1ff8e17ca325ab5b4e9aa79371f67d63c34a570",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4ece79814544db5ce6801d1844856454db12b573f64163d0b9431ccc1dcbc86b"
+        },
+        "nonvacuity": "The admissible domain contains n=3, k=1 and n=5, k=2. Each corresponding graph has a nonconstant independence polynomial with constant term one.",
+        "preparer": "site-publication-2e40be2556620a24e576cbd3f1a958c052e4e959",
+        "reviewer": "site-review-gR_utpjV-nVE6FoFR8-WePu27jXd8jse1vqFNCXiow8",
+        "source_sha256": "e26b3120b857b02844282663436891654729e597cef5a29d5c04c7ac21f2d746",
+        "target_digest": "a31f29523c27b1c457b2c4283d8c016f7f393bdf6b4d471e19f56a00dc333531"
+      },
       "source": {
         "authors": [
           "Rohan Pandey"
@@ -34,7 +58,7 @@
         "revision": "2e40be2556620a24e576cbd3f1a958c052e4e959",
         "sha256": "e26b3120b857b02844282663436891654729e597cef5a29d5c04c7ac21f2d746"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a31f29523c27b1c457b2c4283d8c016f7f393bdf6b4d471e19f56a00dc333531"
     }
   }
