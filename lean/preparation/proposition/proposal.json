@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For integers $n\\ge 3$ and $1\\le k<n/2$, let $GP(n,k)$ be the generalized Petersen graph with disjoint vertex layers $u_0,\\ldots,u_{n-1}$ and $v_0,\\ldots,v_{n-1}$, and undirected edges $u_i u_{i+1}$, $v_i v_{i+k}$ and $u_i v_i$ with indices modulo $n$.",
+      "id": "graph",
+      "lean_fragment": "def PandeyParity.gp (n k : ℕ) : SimpleGraph (Bool × Fin n) :=\n  SimpleGraph.fromRel fun a b =>\n    (a.1 = false ∧ b.1 = false ∧ b.2.val = (a.2.val + 1) % n) ∨\n    (a.1 = true ∧ b.1 = true ∧ b.2.val = (a.2.val + k) % n) ∨\n    (a.1 = false ∧ b.1 = true ∧ a.2 = b.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameter restriction $1\\le k<n/2$ uses rational division, so the full integer domain is equivalently $n\\ge 3$, $k\\ge 1$, and $2k<n$.",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ n k : ℕ, 3 ≤ n → 1 ≤ k → 2 * k < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An independent set contains no adjacent pair of vertices, and the empty set contributes the constant term $1$.",
+      "id": "independent-sets",
+      "lean_fragment": "V.powerset.filter fun S => G.IsIndepSet (S : Set α)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "I(G,x)=\\sum_{\\substack{S\\subseteq V(G)\\\\ S\\text{ independent}}}x^{|S|}.",
+      "id": "polynomial",
+      "lean_fragment": "PandeyParity.partition G V (fun _ => Polynomial.X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Real-rootedness means that every complex zero $z$ satisfies $\\operatorname{Im}(z)=0$.",
+      "id": "real-roots",
+      "lean_fragment": "∀ z : ℂ, Polynomial.eval₂ (Int.castRingHom ℂ) z\n        (PandeyParity.independencePolynomial (PandeyParity.gp n k) Finset.univ) = 0 →\n          z.im = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every such pair $n,k$, the independence polynomial $I(GP(n,k),x)$ has only real roots if and only if $k$ is even?",
+      "id": "parity-biconditional",
+      "lean_fragment": "  ∀ n k : ℕ, 3 ≤ n → 1 ≤ k → 2 * k < n →\n    ((∀ z : ℂ, Polynomial.eval₂ (Int.castRingHom ℂ) z\n        (PandeyParity.independencePolynomial (PandeyParity.gp n k) Finset.univ) = 0 →\n          z.im = 0) ↔ Even k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2e40be2556620a24e576cbd3f1a958c052e4e959",
+  "reading": {
+    "en": {
+      "contribution": "The registered Lean proposition formalizes both directions of Conjecture 4.1 for all admissible parameters, using the independent-set polynomial and an exact condition on all complex zeros.",
+      "credit": "Rohan Pandey posed the conjecture in arXiv:2601.03293v1. The archive credits demonstrandum-research for the prior public refutation and the TrureTuring contributors for its fixed formal counterpart.",
+      "motivation": "The roots of the independence polynomial govern stronger coefficient properties through Newton’s inequalities. Pandey asked whether parity of the inner step characterizes real-rootedness across generalized Petersen graphs.",
+      "statement": "For integers $n\\ge 3$ and $1\\le k<n/2$, let $GP(n,k)$ be the generalized Petersen graph with disjoint vertex layers $u_0,\\ldots,u_{n-1}$ and $v_0,\\ldots,v_{n-1}$, and undirected edges $u_i u_{i+1}$, $v_i v_{i+k}$ and $u_i v_i$ with indices modulo $n$. For a finite graph $G$, define the independence polynomial by\n$$\nI(G,x)=\\sum_{\\substack{S\\subseteq V(G)\\\\ S\\text{ independent}}}x^{|S|}.\n$$\nIs it true that for every such pair $n,k$, the independence polynomial $I(GP(n,k),x)$ has only real roots if and only if $k$ is even?",
+      "title": "Pandey’s Parity Conjecture for independence polynomials of generalized Petersen graphs"
+    },
+    "zh": {
+      "contribution": "登记的 Lean 命题在完整参数域中形式化猜想 4.1 的两个方向，以独立集生成多项式及全部复零点的精确条件表达原题。",
+      "credit": "Rohan Pandey 在 arXiv:2601.03293v1 提出猜想。题源档案将先前的公开否证归于 demonstrandum-research，并将固定的形式化否证归于 TrureTuring 贡献者。",
+      "motivation": "独立多项式的全实根性质通过牛顿不等式蕴含系数序列的对数凹性与单峰性。Pandey 据此考察广义彼得森图的内层步长奇偶性与全实根性质的关系。",
+      "statement": "设整数 $n\\ge 3$、$1\\le k<n/2$。广义彼得森图 $GP(n,k)$ 的两层顶点分别为 $u_0,\\ldots,u_{n-1}$ 和 $v_0,\\ldots,v_{n-1}$，两层互不相交。无向边为 $u_i u_{i+1}$、$v_i v_{i+k}$ 和 $u_i v_i$，下标均按模 $n$ 计算。对有限图 $G$，定义其独立多项式为\n$$\nI(G,x)=\\sum_{\\substack{S\\subseteq V(G)\\\\ S\\text{ 为独立集}}}x^{|S|}.\n$$\n对所有满足上述条件的 $n,k$，$I(GP(n,k),x)$ 的全部根均为实数，当且仅当 $k$ 为偶数，这一猜想是否成立？",
+      "title": "广义彼得森图独立多项式的 Pandey 奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042912-1A68-PandeyPetersenIndependencePolynomialParity",
+  "review_scope": {
+    "boundary_cases": "The guards include n=3, k=1 and preserve wraparound of the cyclic indices. They exclude the endpoint 2k=n, and the empty independent set contributes one.",
+    "correspondence": {
+      "conclusion": "The target requires that all complex zeros have imaginary part zero if and only if the inner step k is even.",
+      "correspondence": "Bool × Fin n represents the two vertex layers. The finite sum of monomials over independent sets yields the source polynomial, and evaluation in ℂ expresses its set of complex zeros.",
+      "definitions": "Definition 2.1 gives the residues and three edge types. Equation (1) groups independent vertex subsets by cardinality. The frozen target constructs those same monomials by finite products.",
+      "hypotheses": "For integers, the source guard k < n/2 is equivalent to 2k < n. The remaining guards are n ≥ 3 and k ≥ 1, as in Definition 2.1.",
+      "reviewer": "site-review-gR_utpjV-nVE6FoFR8-WePu27jXd8jse1vqFNCXiow8",
+      "scope": "The audit covers the entire universal biconditional of Conjecture 4.1, including the lower boundary of Definition 2.1. The earlier public refutation and its later formalization have separate credit.",
+      "source_statement": "Pandey’s arXiv v1, page 4, Conjecture 4.1 asks for the equivalence between real-rootedness and even inner step over the family of Definition 2.1."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the graph, configurations, partition, and polynomial locally. It uses finite sets, simple graphs, polynomials, complex numbers and parity.",
+    "domains": "The admissible integers embed as naturals under the source lower bounds. Vertices are in two copies of Fin n, coefficients are integers, and the zero predicate is over all complex numbers.",
+    "nonvacuity": "The admissible domain contains n=3, k=1 and n=5, k=2. Each corresponding graph has a nonconstant independence polynomial with constant term one.",
+    "preparer": "site-publication-2e40be2556620a24e576cbd3f1a958c052e4e959",
+    "reviewer": "site-review-gR_utpjV-nVE6FoFR8-WePu27jXd8jse1vqFNCXiow8",
+    "source_sha256": "e26b3120b857b02844282663436891654729e597cef5a29d5c04c7ac21f2d746",
+    "target_digest": "a31f29523c27b1c457b2c4283d8c016f7f393bdf6b4d471e19f56a00dc333531"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rohan Pandey"
+    ],
+    "locator": "§4, Conjecture 4.1 (Parity Conjecture), printed p. 4 (PDF p. 4). “For all integers n ≥ 2k+1, the independence polynomial I(GP(n,k),x) has only real roots if and only if k is even.” Definition 2.1, p. 2, supplies n ≥ 3 and 1 ≤ k < n/2.",
+    "path": "README.md",
+    "prior_credit": "Rohan Pandey posed Conjecture 4.1 from computational observations in arXiv:2601.03293v1. The TrureTuring archive identifies a prior public refutation by demonstrandum-research at commit 94db9ed50d48a57aae5ccb72e6a95a2b8f8f39d3. TrureTuring formalizes the GP(3,1) counterexample at revision 60e05b8f00446405fcf3d4251896a4c004852ef7. Its independence polynomial has only real roots although k=1 is odd.",
+    "revision": "2e40be2556620a24e576cbd3f1a958c052e4e959",
+    "sha256": "e26b3120b857b02844282663436891654729e597cef5a29d5c04c7ac21f2d746"
+  },
+  "source_digest": "e26b3120b857b02844282663436891654729e597cef5a29d5c04c7ac21f2d746",
+  "sources": {
+    "README.md": {
+      "sha256": "e26b3120b857b02844282663436891654729e597cef5a29d5c04c7ac21f2d746"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The two vertex layers of GP(n,k), with cyclic indices. -/\ndef PandeyParity.gp (n k : ℕ) : SimpleGraph (Bool × Fin n) :=\n  SimpleGraph.fromRel fun a b =>\n    (a.1 = false ∧ b.1 = false ∧ b.2.val = (a.2.val + 1) % n) ∨\n    (a.1 = true ∧ b.1 = true ∧ b.2.val = (a.2.val + k) % n) ∨\n    (a.1 = false ∧ b.1 = true ∧ a.2 = b.2)\n\ninstance PandeyParity.gpDecidableAdj (n k : ℕ) :\n    DecidableRel (PandeyParity.gp n k).Adj := by\n  unfold PandeyParity.gp\n  infer_instance\n\n/-- All independent subsets of the given finite vertex domain. -/\ndef PandeyParity.configurations {α : Type*} [DecidableEq α]\n    (G : SimpleGraph α) [DecidableRel G.Adj] (V : Finset α) :\n    Finset (Finset α) :=\n  V.powerset.filter fun S => G.IsIndepSet (S : Set α)\n\n/-- The weighted sum over independent subsets. -/\ndef PandeyParity.partition {α R : Type*} [DecidableEq α]\n    (G : SimpleGraph α) [DecidableRel G.Adj] [CommSemiring R]\n    (V : Finset α) (w : α → R) : R :=\n  ∑ S ∈ PandeyParity.configurations G V, ∏ v ∈ S, w v\n\n/-- The integer independence polynomial, weighting each selected vertex by X. -/\nnoncomputable def PandeyParity.independencePolynomial {α : Type*} [DecidableEq α]\n    (G : SimpleGraph α) [DecidableRel G.Adj] (V : Finset α) : Polynomial ℤ :=\n  PandeyParity.partition G V (fun _ => Polynomial.X)\n\n/-- Pandey's Conjecture 4.1 over the domain of Definition 2.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 3 ≤ n → 1 ≤ k → 2 * k < n →\n    ((∀ z : ℂ, Polynomial.eval₂ (Int.castRingHom ℂ) z\n        (PandeyParity.independencePolynomial (PandeyParity.gp n k) Finset.univ) = 0 →\n          z.im = 0) ↔ Even k)\n",
+    "state": "preparing",
+    "target_digest": "a31f29523c27b1c457b2c4283d8c016f7f393bdf6b4d471e19f56a00dc333531"
+  },
+  "target_id": "proposition"
+}

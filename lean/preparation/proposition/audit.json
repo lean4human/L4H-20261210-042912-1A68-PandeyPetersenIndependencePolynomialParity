@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Modular reduction wraps the outer edge from n−1 to zero and wraps each inner index i+k across n when needed.",
+      "clause": "graph",
+      "conclusion": "The undirected closure of the three relations gives the outer successor edges, inner step-k edges, and equal-index spokes.",
+      "definitions": "The Boolean tag distinguishes the layers, and Fin n indexes each layer by the residues from zero through n−1.",
+      "dependencies": "Mathlib SimpleGraph.fromRel forms the symmetric loop-free adjacency, and the instance supplies decidable adjacency.",
+      "hypotheses": "The construction is used at n ≥ 3 and 1 ≤ k with 2k < n, the parameter domain of Definition 2.1.",
+      "nonvacuity": "At n=3 and k=1 the construction has six vertices in two triangles joined by matching spokes, within the stated domain.",
+      "quantifiers": "For every admissible pair of parameters the edge relation ranges over all indices of both layers.",
+      "scope_and_credit": "The graph comes from Pandey’s Definition 2.1 on page 2, which cites Watkins for generalized Petersen graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target admits n=3, k=1 and excludes n=4, k=2 because the source requires strict inequality at the endpoint.",
+      "clause": "parameter-domain",
+      "conclusion": "The guards apply to the entire biconditional for each pair. They impose the full source domain on both implications.",
+      "definitions": "The admissible source integers are positive, so natural-number parameters describe the same pairs under the guards.",
+      "dependencies": "The target expresses the domain using natural-number order and multiplication. The rational division is expressed by an equivalent inequality.",
+      "hypotheses": "With k at least one, rational 1 ≤ k < n/2 gives 1 ≤ k and 2k < n. Integer n then satisfies n ≥ 2k+1.",
+      "nonvacuity": "The pair n=3, k=1 satisfies each antecedent, and n=5, k=2 supplies an admissible even step.",
+      "quantifiers": "The target quantifies over every n and k in the natural numbers and applies each hypothesis to that same pair.",
+      "scope_and_credit": "Definition 2.1 and Conjecture 4.1 supply these restrictions. Section 2.2 describes the finite numerical experiment separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set and all singletons satisfy independence. In a simple graph a two-vertex subset survives exactly when that pair is nonadjacent.",
+      "clause": "independent-sets",
+      "conclusion": "A surviving subset contributes a product over its elements. The empty subset survives and contributes the multiplicative unit.",
+      "definitions": "Graph independence means that the selected vertices contain no adjacent pair. The condition is encoded by SimpleGraph.IsIndepSet.",
+      "dependencies": "The target uses Mathlib Finset.powerset and SimpleGraph.IsIndepSet, along with the finite sum and product operations.",
+      "hypotheses": "The finite vertex set and decidable adjacency allow filtering, with Finset.univ providing all vertices of each admissible graph.",
+      "nonvacuity": "Every powerset includes the empty set, so the independent-set sum has at least that configuration and its constant contribution.",
+      "quantifiers": "The powerset enumerates each finite subset of the vertex domain once, with the filter imposing the condition on each subset.",
+      "scope_and_credit": "These configurations are exactly the sets counted by cardinality in Pandey’s equation (1), with the empty set counted at cardinality zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product yields 1. Each singleton contributes X, and coefficients above the independence number vanish.",
+      "clause": "polynomial",
+      "conclusion": "Collecting the monomials with a common exponent gives the independent-set counts that define the coefficient in equation (1).",
+      "definitions": "With each vertex assigned Polynomial.X, the product for a subset S is X to the power |S| in the integer polynomial ring.",
+      "dependencies": "PandeyParity.partition uses the configurations filter and polynomial multiplication. Evaluation in ℂ occurs later through Polynomial.eval₂.",
+      "hypotheses": "The graph has a finite vertex type for each n, and the call with Finset.univ includes the complete vertex set.",
+      "nonvacuity": "The coefficient at degree zero is 1 for each finite graph because the empty set is its unique independent set of cardinality zero.",
+      "quantifiers": "The outer sum ranges over all independent sets of the given vertex domain, and each inner product ranges over the selected vertices.",
+      "scope_and_credit": "The source polynomial is equation (1) on page 1. This construction expresses the same polynomial by individual subsets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real and nonreal complex zeros are both covered by the quantifier. Root multiplicity has no effect on the all-roots condition.",
+      "clause": "real-roots",
+      "conclusion": "The interpretation of only real roots is that every complex zero lies on the real axis, as stated by z.im = 0.",
+      "definitions": "Polynomial.eval₂ applies the integer-to-complex ring homomorphism to coefficients and evaluates at z. A complex number is real when its imaginary part is zero.",
+      "dependencies": "The target uses Mathlib complex numbers, the integer cast ring homomorphism, and evaluation of an integer polynomial.",
+      "hypotheses": "The implication inside the root predicate assumes precisely that the complex evaluation vanishes at the given z.",
+      "nonvacuity": "An admissible graph has singleton independent sets, so its polynomial is nonconstant and has complex zeros.",
+      "quantifiers": "For each admissible graph the predicate quantifies universally over complex numbers z and applies to each one whose evaluation is zero.",
+      "scope_and_credit": "This is the root predicate in Conjecture 4.1 on page 4. The numerical discussion describes negative real roots in the samples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum pair n=3, k=1 is eligible. The positive even step k=2 first becomes eligible at n=5.",
+      "clause": "parity-biconditional",
+      "conclusion": "The forward implication gives an even step from all roots being real. The reverse implication gives all roots real from an even step.",
+      "definitions": "The left side is the universal real-root predicate for the graph’s independence polynomial, and Even k encodes the parity of the inner step.",
+      "dependencies": "The biconditional depends on the frozen graph and polynomial definitions and uses Mathlib Even with natural-number k.",
+      "hypotheses": "The only guards on the universal claim are n at least three, k at least one, and the strict inequality 2k < n.",
+      "nonvacuity": "There are admissible pairs of either parity, so both parity cases occur in the universal claim.",
+      "quantifiers": "For every n and k obeying the source domain, the target requires a biconditional concerning that same graph and that same k.",
+      "scope_and_credit": "Pandey posed the entire biconditional. The prior public refutation is credited to demonstrandum-research, and TrureTuring supplies the fixed formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4ece79814544db5ce6801d1844856454db12b573f64163d0b9431ccc1dcbc86b",
+  "repository": "lean4human/L4H-20261210-042912-1A68-PandeyPetersenIndependencePolynomialParity",
+  "reviewer_operation": "site-review-gR_utpjV-nVE6FoFR8-WePu27jXd8jse1vqFNCXiow8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions cover the full graph definition, the independent-set enumeration in equation (1), the parameter bounds in Definition 2.1 and the complete claim of Conjecture 4.1. For each admissible pair the Lean proposition asserts both implications between real-rootedness and even step. The computed ranges in section 2.2 describe the paper’s experiments. The wider family in Definition 2.1 determines the conjecture domain.",
+  "source_digest": "e26b3120b857b02844282663436891654729e597cef5a29d5c04c7ac21f2d746",
+  "target_id": "proposition"
+}
